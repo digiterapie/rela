@@ -1,0 +1,801 @@
+/* ==================== ROOT VARIABLES ==================== */
+:root {
+    /* Colors */
+    --primary-dark: #00375A;
+    --primary-light: #00A7E1;
+    --success: #B5FFE1;
+    --alert: #FF6B6B;
+    --accent: #750D37;
+
+    /* Neutrals */
+    --white: #FFFFFF;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+
+    /* Event Type Colors */
+    --event-medical: #FF6B6B;
+    --event-school: #00A7E1;
+    --event-sport: #B5FFE1;
+    --event-general: #00375A;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-base: 300ms ease;
+    --transition-slow: 500ms ease;
+
+    /* Z-index */
+    --z-base: 1;
+    --z-dropdown: 100;
+    --z-overlay: 200;
+    --z-modal: 300;
+    --z-toast: 400;
+    --z-nav: 500;
+}
+
+/* ==================== RESET & BASE ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--gray-900);
+    background-color: var(--gray-50);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    touch-action: manipulation;
+}
+
+input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* ==================== APP CONTAINER ==================== */
+.app-container {
+    width: 100%;
+    max-width: 375px;
+    height: 100vh;
+    margin: 0 auto;
+    background: var(--white);
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 80px;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ==================== HEADER ==================== */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md);
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-base);
+}
+
+.header-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.header-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.header-name {
+    font-weight: 500;
+    color: var(--gray-700);
+}
+
+.header-menu {
+    padding: var(--spacing-sm);
+    color: var(--gray-600);
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.notification-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    background: var(--alert);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--white);
+}
+
+/* ==================== BOTTOM NAVIGATION ==================== */
+.bottom-navigation {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 375px;
+    height: 72px;
+    background: var(--white);
+    border-top: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    z-index: var(--z-nav);
+}
+
+.nav-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: var(--spacing-sm);
+    color: var(--gray-500);
+    transition: color var(--transition-fast);
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.nav-pill:hover,
+.nav-pill.active {
+    color: var(--primary-dark);
+}
+
+.nav-pill svg {
+    width: 24px;
+    height: 24px;
+}
+
+.nav-pill span {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.fab {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-lg);
+    transition: transform var(--transition-fast);
+    margin: 0 var(--spacing-md);
+}
+
+.fab:active {
+    transform: scale(0.95);
+}
+
+.fab svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* ==================== FAB MENU ==================== */
+.fab-menu {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+}
+
+.fab-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    animation: fadeIn var(--transition-base);
+}
+
+.fab-options {
+    position: absolute;
+    bottom: 88px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 343px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-sm);
+    box-shadow: var(--shadow-xl);
+    animation: slideUp var(--transition-base);
+}
+
+.fab-option {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    width: 100%;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    transition: background var(--transition-fast);
+    min-height: 56px;
+}
+
+.fab-option:hover {
+    background: var(--gray-50);
+}
+
+.fab-option svg {
+    width: 24px;
+    height: 24px;
+    color: var(--primary-dark);
+}
+
+.fab-option span {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--gray-900);
+}
+
+/* ==================== DASHBOARD ==================== */
+.dashboard {
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+/* AI Overview Card */
+.ai-overview-card {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-overview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+}
+
+.ai-overview-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.ai-overview-icon {
+    width: 24px;
+    height: 24px;
+    opacity: 0.8;
+}
+
+.ai-overview-content {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* Mini Calendar Widget */
+.mini-calendar-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+}
+
+.calendar-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gray-900);
+}
+
+.calendar-nav {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.calendar-nav button {
+    padding: var(--spacing-xs);
+    color: var(--gray-600);
+    min-width: 32px;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+}
+
+.calendar-weekday {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray-500);
+    padding: var(--spacing-xs);
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--spacing-xs);
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    border-radius: var(--radius-sm);
+    position: relative;
+    transition: all var(--transition-fast);
+    min-width: 40px;
+    min-height: 40px;
+}
+
+.calendar-day:not(.other-month):hover {
+    background: var(--gray-100);
+}
+
+.calendar-day.other-month {
+    color: var(--gray-300);
+}
+
+.calendar-day.today {
+    background: var(--primary-light);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.calendar-day.has-event::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: var(--primary-dark);
+    border-radius: var(--radius-full);
+}
+
+.calendar-day.today.has-event::after {
+    background: var(--white);
+}
+
+/* Quick Tasks Preview */
+.quick-tasks-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.quick-tasks-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+}
+
+.quick-tasks-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gray-900);
+}
+
+.view-all-link {
+    font-size: 14px;
+    color: var(--primary-light);
+    font-weight: 500;
+}
+
+.task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    transition: background var(--transition-fast);
+    margin-bottom: var(--spacing-sm);
+    cursor: pointer;
+}
+
+.task-item:hover {
+    background: var(--gray-50);
+}
+
+.task-item:last-child {
+    margin-bottom: 0;
+}
+
+.task-checkbox {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+.task-item:hover .task-checkbox {
+    border-color: var(--primary-light);
+}
+
+.task-checkbox.checked {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+.task-checkbox svg {
+    width: 16px;
+    height: 16px;
+    color: var(--white);
+}
+
+.task-info {
+    flex: 1;
+}
+
+.task-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--gray-900);
+    margin-bottom: 4px;
+}
+
+.task-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 13px;
+    color: var(--gray-500);
+}
+
+.task-category {
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.task-category.shopping {
+    background: #E0F2FE;
+    color: #0369A1;
+}
+
+.task-category.health {
+    background: #FFE4E6;
+    color: #BE123C;
+}
+
+.task-category.school {
+    background: #E0E7FF;
+    color: #4338CA;
+}
+
+.task-priority {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+}
+
+.task-priority.high {
+    background: var(--alert);
+}
+
+.task-priority.medium {
+    background: #F59E0B;
+}
+
+.task-priority.low {
+    background: var(--gray-400);
+}
+
+.task-assignee {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.task-assignee-avatar {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* ==================== TOAST NOTIFICATIONS ==================== */
+.toast {
+    position: fixed;
+    top: var(--spacing-md);
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    max-width: calc(375px - 32px);
+    width: calc(100% - 32px);
+    padding: var(--spacing-md);
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    z-index: var(--z-toast);
+    opacity: 0;
+    transition: all var(--transition-base);
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.toast.success {
+    border-left: 4px solid var(--success);
+}
+
+.toast.error {
+    border-left: 4px solid var(--alert);
+}
+
+/* ==================== LOADING OVERLAY ==================== */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-overlay);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--gray-200);
+    border-top-color: var(--primary-light);
+    border-radius: var(--radius-full);
+    animation: spin 1s linear infinite;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateX(-50%) translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==================== UTILITIES ==================== */
+.hidden {
+    display: none !important;
+}
+
+.fade-enter {
+    animation: fadeIn var(--transition-base);
+}
+
+.slide-up-enter {
+    animation: slideUp var(--transition-base);
+}
+
+/* ==================== SCREEN TRANSITIONS ==================== */
+.screen {
+    animation: fadeIn var(--transition-base);
+}
+
+/* ==================== FORMS ==================== */
+.create-form input[type="text"],
+.create-form input[type="date"],
+.create-form input[type="time"],
+.create-form select,
+.create-form textarea {
+    transition: border-color var(--transition-fast);
+}
+
+.create-form input:focus,
+.create-form select:focus,
+.create-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-light);
+}
+
+.create-form button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* ==================== NOTIFICATIONS ==================== */
+.notifications-view {
+    animation: fadeIn var(--transition-base);
+}
+
+.notification-item {
+    animation: slideUp var(--transition-base);
+}
+
+/* ==================== SWIPEABLE TASKS ==================== */
+.task-item.swipeable {
+    position: relative;
+    touch-action: pan-y;
+}
+
+/* ==================== CALENDAR VIEW ==================== */
+.calendar-view {
+    animation: fadeIn var(--transition-base);
+}
+
+.event-item,
+.task-deadline-item {
+    animation: slideUp var(--transition-base);
+}
+
+/* ==================== TASK DETAIL ==================== */
+.task-detail {
+    animation: fadeIn var(--transition-base);
+}
+
+/* ==================== MENU STYLES ==================== */
+.header-menu:hover {
+    opacity: 0.7;
+}
+
+/* ==================== PRIORITY BUTTONS ==================== */
+.priority-btn:active {
+    transform: scale(0.95);
+}
+
+/* ==================== FILTER BUTTONS ==================== */
+.filter-btn {
+    transition: all var(--transition-fast);
+}
+
+.filter-btn:active {
+    transform: scale(0.95);
+}
+
+/* ==================== SCROLL BEHAVIOR ==================== */
+.content {
+    scroll-behavior: smooth;
+}
+
+/* ==================== TOUCH FEEDBACK ==================== */
+button:active {
+    opacity: 0.8;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 375px) {
+    .app-container {
+        max-width: 100%;
+    }
+
+    .bottom-navigation {
+        max-width: 100%;
+    }
+}
+
+@media (min-width: 376px) {
+    .app-container {
+        border-left: 1px solid var(--gray-200);
+        border-right: 1px solid var(--gray-200);
+    }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+    .bottom-navigation,
+    .fab,
+    .fab-menu,
+    .header-menu {
+        display: none;
+    }
+}
